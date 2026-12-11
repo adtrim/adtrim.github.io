@@ -100,7 +100,7 @@
           <p>Recordings that already have chapters, such as those from Plex DVR's commercial detection, open with those chapters as markers.</p>
           <img class="h-toolbar" src="assets/screenshots/analyze-toolbar.png" width="934" height="82" loading="lazy"
                alt="The marker menu, the Analyze ad breaks button and Delete all markings in the AdTrim toolbar." />
-          <p>Without them, <strong>Analyze ad breaks</strong> looks at the picture and the sound and suggests where the breaks are. Suggestions are markers to check, not cuts. Nothing is removed until you choose to remove it, and markers it isn't sure about are red.</p>
+          <p>Without them, <strong>Analyze ad breaks</strong> looks at the picture and the sound and marks where the breaks probably are. Each suggested break starts out excluded from the export, and markers it isn't sure about are red. The recording itself never changes; press <kbd>X</kbd> to include a break again.</p>
         </li>
 
         <li class="h-step">
@@ -110,7 +110,7 @@
           <img class="h-wide" src="assets/screenshots/timeline-detail.png" width="1192" height="212" loading="lazy"
                alt="Close-up of the timeline around an excluded scene: thumbnails above, the waveform below, and amber marks at the silences just after the scene ends." />
           <ul class="h-points">
-            <li>Select a split to see the frames on both sides of it, side by side.</li>
+            <li>Select a split to see the frames on both sides of it, side by side, or drag along the timeline to scrub.</li>
             <li><kbd>P</kbd> collapses the excluded scenes, so you play only what you're keeping and hear every join before you export.</li>
           </ul>
         </li>
@@ -122,7 +122,7 @@
             <img src="assets/screenshots/walkthrough-export.png" width="1440" height="900" loading="lazy"
                  alt="AdTrim's export screen at 32 percent, with the source, excluded and final lengths, and four kept parts being encoded." />
             <div>
-              <p>AdTrim joins the parts you keep into one MP4 or TS file, saved next to the recording with <span class="mono">[AdTrim]</span> added to its name.</p>
+              <p>AdTrim joins the parts you keep into one MP4 or TS file, saved next to the recording with <span class="mono">[AdTrim]</span> added to its name. You can pick another folder or name pattern in Settings.</p>
               <p>Audio is copied from the recording, not re-encoded. MP4 keeps chapter markers and names; TS exports omit chapters. Your last format choice is remembered. Other recording windows stay usable while one exports.</p>
             </div>
           </div>
@@ -172,20 +172,53 @@
     <div class="container">
       <h2 class="h-section-title" id="keys-title">Made for the keyboard</h2>
       <p class="h-section-lede">You can do a whole edit without the mouse. Press <kbd>F1</kbd> in AdTrim for every shortcut.</p>
-      <dl class="h-keylist">
-        <div><dt><kbd>Space</kbd></dt><dd>Play or pause</dd></div>
-        <div><dt><kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd></dt><dd>Rewind, pause, play forward</dd></div>
-        <div><dt><kbd>,</kbd> <kbd>.</kbd></dt><dd>Previous or next frame</dd></div>
-        <div><dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>Back or forward one second</dd></div>
-        <div><dt><kbd>S</kbd></dt><dd>Add a split at the playhead</dd></div>
-        <div><dt><kbd>R</kbd></dt><dd>Refine the selected splits</dd></div>
-        <div><dt><kbd>C</kbd></dt><dd>Confirm the selected splits</dd></div>
-        <div><dt><kbd>Shift</kbd>+<kbd>C</kbd></dt><dd>Confirm, then go to the next unconfirmed split</dd></div>
-        <div><dt><kbd>X</kbd></dt><dd>Exclude or include the selected section</dd></div>
-        <div><dt><kbd>P</kbd></dt><dd>Collapse excluded scenes</dd></div>
-        <div><dt><kbd>F2</kbd></dt><dd>Rename the selected section</dd></div>
-        <div><dt><kbd>E</kbd></dt><dd>Export</dd></div>
-      </dl>
+      <div class="h-keygroups">
+        <div class="h-keycol">
+          <div class="h-keygroup">
+            <h3>Getting around</h3>
+            <dl class="h-keylist">
+              <div><dt><kbd>Space</kbd></dt><dd>Play or pause</dd></div>
+              <div><dt><kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd></dt><dd>Rewind, pause, play forward. Press J or L again for 2× and 4×</dd></div>
+              <div><dt><kbd>,</kbd> <kbd>.</kbd></dt><dd>Previous or next frame</dd></div>
+              <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Step back or forward; the step follows the zoom</dd></div>
+              <div><dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>Back or forward one second</dd></div>
+              <div><dt><kbd>0</kbd>–<kbd>9</kbd></dt><dd>Jump to 0% to 90% of the timeline</dd></div>
+              <div><dt><kbd>Alt</kbd>+<kbd>←</kbd> <kbd>Alt</kbd>+<kbd>→</kbd></dt><dd>Previous or next marker</dd></div>
+            </dl>
+          </div>
+          <div class="h-keygroup">
+            <h3>Placing cuts</h3>
+            <dl class="h-keylist">
+              <div><dt><kbd>S</kbd></dt><dd>Add a split at the playhead</dd></div>
+              <div><dt><kbd>M</kbd></dt><dd>Move the selected split to the playhead</dd></div>
+              <div><dt><kbd>R</kbd></dt><dd>Refine the selected splits</dd></div>
+              <div><dt><kbd>Del</kbd></dt><dd>Delete the selected markers</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="h-keycol">
+          <div class="h-keygroup">
+            <h3>Reviewing</h3>
+            <dl class="h-keylist">
+              <div><dt><kbd>C</kbd></dt><dd>Confirm the selected splits</dd></div>
+              <div><dt><kbd>Shift</kbd>+<kbd>C</kbd></dt><dd>Confirm, then go to the next unconfirmed split</dd></div>
+              <div><dt><kbd>N</kbd> <kbd>Shift</kbd>+<kbd>N</kbd></dt><dd>Next or previous unconfirmed split</dd></div>
+              <div><dt><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd></dt><dd>Select the red (uncertain) markers</dd></div>
+            </dl>
+          </div>
+          <div class="h-keygroup">
+            <h3>Sections and export</h3>
+            <dl class="h-keylist">
+              <div><dt><kbd>X</kbd></dt><dd>Exclude or include the selected section</dd></div>
+              <div><dt><kbd>P</kbd></dt><dd>Collapse excluded scenes</dd></div>
+              <div><dt><kbd>F2</kbd></dt><dd>Rename the selected section</dd></div>
+              <div><dt><kbd>Ctrl</kbd>+<kbd>Z</kbd></dt><dd>Undo</dd></div>
+              <div><dt><kbd>Ctrl</kbd>+<kbd>Y</kbd></dt><dd>Redo</dd></div>
+              <div><dt><kbd>E</kbd></dt><dd>Export</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -194,7 +227,7 @@
       <h2 class="h-section-title" id="privacy-title">Your recordings stay on your computer</h2>
       <div>
         <p>AdTrim doesn't collect usage data or upload your recordings, file names or hardware details. To check for updates, it downloads release information from GitHub Pages and compares versions on your computer. GitHub Pages logs IP addresses for security (<a class="h-inline" href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" rel="noopener" target="_blank">GitHub's data collection notice</a>).</p>
-        <p>Automatic checks are on by default. Turn them off during setup or under <strong>Help &gt; Automatically check for updates</strong>. That also stops automatic security alerts; <strong>Help &gt; Check for updates</strong> still works whenever you use it.</p>
+        <p>Automatic checks are on by default. Turn them off during setup or under <strong>Edit &gt; Settings &gt; Updates</strong>. That also stops automatic security alerts; <strong>Help &gt; Check for updates</strong> still works whenever you use it.</p>
       </div>
     </div>
   </section>
@@ -209,7 +242,7 @@
       </div>
       <dl class="h-get-meta">
         <div><dt>File</dt><dd class="mono">AdTrim-Setup-v0.0.0.exe</dd></div>
-        <div><dt>Updating</dt><dd>Close AdTrim and run the new installer. Your projects and settings stay.</dd></div>
+        <div><dt>Updating</dt><dd>AdTrim installs updates for you. Choose Help &gt; Check for updates, or wait for the notice. Your projects and settings stay.</dd></div>
         <div><dt>License</dt><dd>GPLv3. Built with .NET, mpv and FFmpeg.</dd></div>
         <div><dt>Source</dt><dd><a class="h-inline" href="https://github.com/adtrim/adtrim" rel="noopener" target="_blank">github.com/adtrim/adtrim</a></dd></div>
       </dl>

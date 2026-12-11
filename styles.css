@@ -329,9 +329,12 @@ main > section.h-features { padding-top: 176px; }
 
 /* ---------- Keyboard ---------- */
 main > section.h-keys { padding-top: 160px; }
-.h-keylist { display: grid; gap: 0 48px; margin: 36px 0 0; }
-@media (min-width: 760px) { .h-keylist { grid-template-columns: 1fr 1fr; } }
-.h-keylist > div { display: grid; grid-template-columns: 8.5em 1fr; gap: 16px; align-items: baseline; padding: 11px 0; border-top: 1px solid var(--line); }
+.h-keygroups { display: grid; gap: 40px 48px; margin-top: 36px; }
+@media (min-width: 1000px) { .h-keygroups { grid-template-columns: 1fr 1fr; } }
+.h-keycol { display: grid; gap: 40px; align-content: start; }
+.h-keygroup h3 { margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-mute); }
+.h-keylist { margin: 0; }
+.h-keylist > div { display: grid; grid-template-columns: 10em 1fr; gap: 16px; align-items: baseline; padding: 11px 0; border-top: 1px solid var(--line); }
 .h-keylist dt { margin: 0; color: var(--fg-mute); white-space: nowrap; }
 .h-keylist dd { margin: 0; color: var(--fg-mute); font-size: 15.5px; }
 
@@ -362,7 +365,7 @@ main > section.h-get { padding: 176px 0 144px; }
   .h-rail::before { left: 9px; }
   .h-marker { left: -32px; width: 19px; height: 12px; }
   .h-step { padding-bottom: 88px; }
-  .h-keylist > div { grid-template-columns: 7.5em 1fr; }
+  .h-keylist > div { grid-template-columns: 1fr; gap: 6px; }
 }
 
 /* ============================================================
