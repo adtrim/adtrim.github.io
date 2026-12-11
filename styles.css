@@ -190,6 +190,11 @@ kbd {
 .nav-cta:hover { border-color: var(--hairline-3); background: rgba(255,255,255,0.05); }
 .nav-cta kbd { margin: 0; }
 .nav-cta-logo { flex-shrink: 0; display: block; }
+.nav-links a, .nav-cta { white-space: nowrap; }
+@media (max-width: 960px) {
+  .nav-inner { gap: 20px; }
+  .nav-links { gap: 16px; margin-left: 4px; }
+}
 
 @media (max-width: 760px) {
   .nav-links { display: none; }
